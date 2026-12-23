@@ -135,8 +135,10 @@ def _async_migrate_registry(
     mac = dr.format_mac(entry.unique_id or "")
     dev_reg = dr.async_get(hass)
     ent_reg = er.async_get(hass)
+    info = device_info(coordinator)
     device = dev_reg.async_get_or_create(
-        config_entry_id=entry.entry_id, **device_info(coordinator)
+        config_entry_id=entry.entry_id,
+        **(info if isinstance(info, dict) else info.as_dict()),
     )
     unique_id = f"{MEDIA_PLAYER_UNIQUE_ID_PREFIX}_{mac}"
     entity_id = ent_reg.async_get_entity_id(MEDIA_PLAYER_DOMAIN, DOMAIN, unique_id)
