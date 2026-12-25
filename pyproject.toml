@@ -14,7 +14,7 @@ dependencies = []
 test = [
     "pytest-homeassistant[bluetooth]==2026.12.3",
     "pytest-cov",
-    "pykefcontrol==1.0.0",
+    "pykefcontrol==1.0.2",
     "mypy",
     "ruff",
 ]
@@ -23,7 +23,7 @@ test = [
 # package. Drop it when the minimum version is raised to 2026.11 or newer.
 test-min = [
     "pytest-homeassistant-custom-component==0.13.375",
-    "pykefcontrol==1.0.0",
+    "pykefcontrol==1.0.2",
 ]
 
 [tool.uv]

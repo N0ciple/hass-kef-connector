@@ -20,7 +20,7 @@
   ],
   "quality_scale": "platinum",
   "requirements": [
-    "pykefcontrol==1.0.0"
+    "pykefcontrol==1.0.2"
   ],
   "version": "1.0.1",
   "zeroconf": [
