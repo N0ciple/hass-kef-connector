@@ -16,6 +16,7 @@ try:
     from pytest_homeassistant.components.diagnostics import (
         get_diagnostics_for_config_entry,
     )
+    from pytest_homeassistant.syrupy import HomeAssistantSnapshotExtension
     from pytest_homeassistant.typing import ClientSessionGenerator, WebSocketGenerator
 
     IS_MINIMUM_HA = False
@@ -29,6 +30,9 @@ except ModuleNotFoundError as err:
     )
     from pytest_homeassistant_custom_component.components.diagnostics import (
         get_diagnostics_for_config_entry,
+    )
+    from pytest_homeassistant_custom_component.syrupy import (
+        HomeAssistantSnapshotExtension,
     )
     from pytest_homeassistant_custom_component.typing import (
         ClientSessionGenerator,
@@ -45,6 +49,7 @@ platform_snapshot = pytest.mark.skipif(
 __all__ = [
     "IS_MINIMUM_HA",
     "ClientSessionGenerator",
+    "HomeAssistantSnapshotExtension",
     "MockConfigEntry",
     "WebSocketGenerator",
     "async_fire_time_changed",
