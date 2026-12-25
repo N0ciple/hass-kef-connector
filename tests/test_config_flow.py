@@ -15,7 +15,6 @@ from homeassistant.config_entries import (
 from homeassistant.const import CONF_HOST, CONF_NAME
 from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.helpers.service_info.zeroconf import ZeroconfServiceInfo
-from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.kef_connector.const import (
     CONF_MAX_VOLUME,
@@ -36,6 +35,7 @@ from .const import (
     SERVICE_NAME,
     UNIQUE_ID,
 )
+from .ha import MockConfigEntry
 
 if TYPE_CHECKING:
     from unittest.mock import AsyncMock, MagicMock

@@ -14,7 +14,6 @@ from homeassistant.const import (
     Platform,
 )
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
-from pytest_homeassistant_custom_component.common import snapshot_platform
 
 from custom_components.kef_connector.const import DOMAIN
 from pykefcontrol import (
@@ -33,6 +32,7 @@ from .common import (
     settings_state,
     setup_integration,
 )
+from .ha import platform_snapshot, snapshot_platform
 
 if TYPE_CHECKING:
     from typing import Any
@@ -40,10 +40,10 @@ if TYPE_CHECKING:
 
     from homeassistant.core import HomeAssistant
     from homeassistant.helpers import entity_registry as er
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
     from syrupy.assertion import SnapshotAssertion
 
     from .common import WatchController
+    from .ha import MockConfigEntry
 
 
 @pytest.fixture
@@ -68,6 +68,7 @@ def _state(hass: HomeAssistant, key: str) -> str:
 
 
 @pytest.mark.usefixtures("entity_registry_enabled_by_default")
+@platform_snapshot
 async def test_entities(
     hass: HomeAssistant,
     init_settings: MockConfigEntry,

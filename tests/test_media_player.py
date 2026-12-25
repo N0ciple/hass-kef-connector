@@ -62,11 +62,6 @@ from homeassistant.core_config import async_process_ha_core_config
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import entity_registry as er
 from homeassistant.util import dt as dt_util
-from pytest_homeassistant_custom_component.common import (
-    MockConfigEntry,
-    async_fire_time_changed,
-    snapshot_platform,
-)
 
 from custom_components.kef_connector.const import (
     CONF_MAX_VOLUME,
@@ -86,11 +81,18 @@ from pykefcontrol import (
 
 from .common import WatchController, player_state, setup_integration, speaker_state
 from .const import ENTITY_ID, HOST, NAME, PLAYER_DATA, POSITION_UPDATED_AT, UNIQUE_ID
+from .ha import (
+    MockConfigEntry,
+    async_fire_time_changed,
+    platform_snapshot,
+    snapshot_platform,
+)
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
-    from pytest_homeassistant_custom_component.typing import WebSocketGenerator
     from syrupy.assertion import SnapshotAssertion
+
+    from .ha import WebSocketGenerator
 
 BASE_FEATURES = (
     MediaPlayerEntityFeature.TURN_ON
@@ -142,6 +144,7 @@ async def limited_entry(
     return entry
 
 
+@platform_snapshot
 async def test_entities(
     hass: HomeAssistant,
     mock_config_entry: MockConfigEntry,
@@ -151,7 +154,7 @@ async def test_entities(
 ) -> None:
     """Snapshot of the media player while Spotify plays."""
     with patch(
-        "homeassistant.components.media_player.secrets.token_hex",
+        "secrets.token_hex",
         return_value="mock_token",
     ):
         await setup_integration(hass, mock_config_entry)

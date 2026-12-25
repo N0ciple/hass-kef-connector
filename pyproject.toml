@@ -9,16 +9,27 @@ requires-python = ">=3.14.2"
 dependencies = []
 
 [dependency-groups]
+# Current Home Assistant (same version number as pytest-homeassistant). The
+# bluetooth extra pins habluetooth, which the fixtures patch.
 test = [
-    "pytest-homeassistant-custom-component==0.13.375",
+    "pytest-homeassistant[bluetooth]==2026.12.3",
+    "pytest-cov",
     "pykefcontrol==1.0.0",
     "mypy",
     "ruff",
+]
+# Minimum supported Home Assistant (hacs.json): 2026.10.4. pytest-homeassistant
+# starts at 2026.11, so this group keeps the last release of the community
+# package. Drop it when the minimum version is raised to 2026.11 or newer.
+test-min = [
+    "pytest-homeassistant-custom-component==0.13.375",
+    "pykefcontrol==1.0.0",
 ]
 
 [tool.uv]
 package = false
 default-groups = []
+conflicts = [[{ group = "test" }, { group = "test-min" }]]
 
 [tool.ruff]
 target-version = "py314"
@@ -80,7 +91,8 @@ plugins = []
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 testpaths = ["tests"]
-addopts = "--cov=custom_components.kef_connector --cov-report=term-missing"
+# no:respx: Home Assistant must install its httpx alias before respx is imported.
+addopts = "-p no:respx --cov=custom_components.kef_connector --cov-report=term-missing"
 
 [tool.coverage.run]
 source = ["custom_components/kef_connector"]

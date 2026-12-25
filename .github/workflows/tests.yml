@@ -45,12 +45,29 @@ jobs:
           path: coverage.xml
           if-no-files-found: ignore
 
+  tests-min-ha:
+    # The minimum supported version (hacs.json), locked in the test-min group.
+    name: Tests (minimum Home Assistant)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.3.3
+        with:
+          python-version: "3.14"
+          enable-cache: true
+      - run: uv sync --locked --group test-min
+      - run: uv run --no-sync python -c "import homeassistant.const as c; print('Home Assistant', c.__version__)"
+      - run: uv run --no-sync pytest
+
   tests-latest-ha:
-    # Early warning: the suite against the newest Home Assistant release (the
-    # locked test group pins the minimum supported version). Informative only.
+    # Early warning: the suite against the newest Home Assistant release. Does
+    # not block pushes and pull requests, but fails the weekly run so that a
+    # breakage is noticed.
     name: Tests (latest Home Assistant)
     runs-on: ubuntu-latest
-    continue-on-error: true
+    continue-on-error: ${{ github.event_name != 'schedule' }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -59,6 +76,7 @@ jobs:
         with:
           python-version: "3.14"
       - run: uv sync --locked --group test
-      - run: uv pip install --upgrade pytest-homeassistant-custom-component
+      # The bluetooth extra keeps habluetooth at the version Home Assistant pins.
+      - run: uv pip install --upgrade "pytest-homeassistant[bluetooth]"
       - run: uv run --no-sync python -c "import homeassistant.const as c; print('Home Assistant', c.__version__)"
       - run: uv run --no-sync pytest -p no:cacheprovider

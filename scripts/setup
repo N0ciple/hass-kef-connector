@@ -13,8 +13,7 @@ PYTHON_VERSION="3.14"
 uv venv --python "${PYTHON_VERSION}" --seed --allow-existing .venv
 
 # Home Assistant itself, pinned, plus dev tools.
-# Note: pytest-homeassistant-custom-component lags HA releases; add it here
-# only once its homeassistant pin matches HA_VERSION.
+# The tests have their own environment, see scripts/test.
 uv pip install --python .venv \
     "homeassistant==${HA_VERSION}" \
     colorlog \

@@ -9,6 +9,7 @@ import pytest
 from homeassistant.components.media_player import DOMAIN as MP_DOMAIN
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import CONF_HOST, CONF_PLATFORM
+from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.helpers import entity_registry as er, issue_registry as ir
 from homeassistant.setup import async_setup_component
 
@@ -99,7 +100,11 @@ async def test_yaml_import_adopts_entity(
     assert adopted.config_entry_id == entry.entry_id
     assert adopted.name == "Hi-fi"
     assert hass.states.async_entity_ids(MP_DOMAIN) == ["media_player.kef_ls50"]
-    assert hass.states.get("media_player.kef_ls50").name == "Hi-fi"
+    # Home Assistant 2026.11 and newer put the device name in front.
+    assert hass.states.get("media_player.kef_ls50").name in (
+        "Hi-fi",
+        "Living room KEF Hi-fi",
+    )
 
 
 async def test_yaml_import_default_name(
@@ -159,7 +164,7 @@ async def test_yaml_import_unexpected_abort(
     """Other abort reasons are reported as unknown errors."""
     with patch(
         "custom_components.kef_connector.config_flow.KefConfigFlow.async_step_import",
-        return_value={"type": "abort", "reason": "already_in_progress"},
+        return_value={"type": FlowResultType.ABORT, "reason": "already_in_progress"},
     ):
         await _setup_yaml(hass, YAML_SPEAKER)
     assert issue_registry.async_get_issue(

@@ -7,7 +7,6 @@ from unittest.mock import AsyncMock, MagicMock, PropertyMock, patch
 
 import pytest
 from homeassistant.const import CONF_HOST, Platform
-from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.kef_connector import ENTITY_DESCRIPTIONS
 from custom_components.kef_connector.const import DOMAIN
@@ -27,16 +26,28 @@ from .common import (
     unreachable_client,
 )
 from .const import HOST, HOST_2, NAME, NAME_2, UNIQUE_ID, UNIQUE_ID_2
+from .ha import HomeAssistantSnapshotExtension, MockConfigEntry
 
 if TYPE_CHECKING:
     from collections.abc import Generator
 
     from homeassistant.core import HomeAssistant
+    from syrupy.assertion import SnapshotAssertion
 
 
 @pytest.fixture(autouse=True)
 def auto_enable_custom_integrations(enable_custom_integrations: None) -> None:
-    """Enable custom integrations in every test."""
+    """Enable custom integrations in every test (the default since 2026.11)."""
+
+
+@pytest.fixture
+def snapshot(snapshot: SnapshotAssertion) -> SnapshotAssertion:
+    """Snapshots in Home Assistant's format and folder.
+
+    The Home Assistant plugin and syrupy both define this fixture, and the last
+    one loaded wins: without this one, the result depends on the load order.
+    """
+    return snapshot.use_extension(HomeAssistantSnapshotExtension)
 
 
 @pytest.fixture

@@ -13,7 +13,6 @@ from homeassistant.helpers import (
     entity_registry as er,
 )
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
-from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.kef_connector.const import DOMAIN
 from pykefcontrol import (
@@ -37,6 +36,7 @@ from .const import (
     UNIQUE_ID,
     UNIQUE_ID_2,
 )
+from .ha import MockConfigEntry
 
 if TYPE_CHECKING:
     from unittest.mock import MagicMock
@@ -327,7 +327,8 @@ async def test_adopt_yaml_entity_with_name(
     ) == [entry]
     state = hass.states.get("media_player.living_room_kef")
     assert state is not None
-    assert state.name == "Hi-fi"
+    # Home Assistant 2026.11 and newer put the device name in front.
+    assert state.name in ("Hi-fi", "Gramophone Hi-fi")
     assert state.attributes["icon"] == "mdi:speaker"
 
 
