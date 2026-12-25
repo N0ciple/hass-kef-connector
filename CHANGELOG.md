@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.0.2](https://github.com/N0ciple/hass-kef-connector/compare/1.0.1...1.0.2) (2026-12-25)
+
+### Bug fixes
+
+* Changing a setting no longer keeps failing with `HTTP 401 Forbidden` when the speaker was slow to answer over HTTPS ([#31](https://github.com/N0ciple/hass-kef-connector/issues/31)).
+* No more `DeviceInfo.keys()` deprecation warning in the log with Home Assistant 2026.12 ([#34](https://github.com/N0ciple/hass-kef-connector/issues/34)).
+
+### Documentation
+
+* Installation from the Home Assistant Marketplace.
+
 ## [1.0.1](https://github.com/N0ciple/hass-kef-connector/compare/1.0.0...1.0.1) (2026-11-11)
 
 ### Bug fixes
