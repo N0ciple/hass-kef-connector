@@ -43,8 +43,14 @@ Home Assistant 2026.10.0 or newer is required.
 
 [![Open in HACS / Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=N0ciple&repository=hass-kef-connector&category=integration)
 
-Click the badge, or search for "KEF Connector", download it and restart Home Assistant. Pre-releases are
-only offered if you enable the pre-release switch.
+Click the badge, or search for "KEF Connector":
+
+- **Home Assistant 2026.11 or newer** (Settings > Marketplace): select Install. The setup of the speaker opens
+  right away, without a restart.
+- **Home Assistant 2026.10** (HACS): download it and restart Home Assistant, then
+  [add the speaker](#️-configuration).
+
+Updates need a restart in both cases. Pre-releases are only offered if you enable the pre-release switch.
 
 ### Manual
 

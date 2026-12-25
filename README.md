@@ -2,8 +2,10 @@
 
 Home Assistant integration for KEF W2-platform wireless speakers: LS50 Wireless II, LS60 Wireless, LSX II, LSX II LT, XIO and LS LUXE. It talks to the speaker over the local network through [pykefcontrol](https://github.com/N0ciple/pykefcontrol), with no cloud involved.
 
+<!-- ha-marketplace:exclude-start -->
 [![Open in HACS / Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=N0ciple&repository=hass-kef-connector&category=integration)
 [![Add the integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=kef_connector)
+<!-- ha-marketplace:exclude-end -->
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/N0ciple/hass-kef-connector/main/docs/images/dashboard.png" alt="A Home Assistant dashboard with the KEF speaker: media player with cover art, volume, source, EQ and speaker settings" width="100%">
@@ -28,9 +30,16 @@ Requires Home Assistant 2026.10.0 or newer.
 
 Installation, configuration, the list of entities, examples, known limitations and troubleshooting are in the [full documentation](docs/documentation.md).
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
-With HACS or the Home Assistant Marketplace: click the first badge above, or search for "KEF Connector", download it and restart Home Assistant. Then add the speaker with the second badge, or from Settings > Devices & services (see the [documentation](docs/documentation.md#️-configuration)).
+Click the first badge above, or search for "KEF Connector":
+
+- **Home Assistant 2026.11 or newer** (Settings > Marketplace): select Install. The setup of the speaker opens right away, without a restart.
+- **Home Assistant 2026.10** (HACS): download it and restart Home Assistant, then add the speaker with the second badge or from Settings > Devices & services.
+
+Updates need a restart in both cases. See the [documentation](docs/documentation.md#️-configuration) for the configuration.
+<!-- ha-marketplace:exclude-end -->
 
 ## Upgrading from 0.x
 
