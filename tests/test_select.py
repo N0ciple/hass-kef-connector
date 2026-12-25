@@ -19,7 +19,6 @@ from homeassistant.const import (
     Platform,
 )
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
-from pytest_homeassistant_custom_component.common import snapshot_platform
 
 from custom_components.kef_connector.const import DOMAIN
 from pykefcontrol import (
@@ -50,16 +49,17 @@ from .common import (
     setup_integration,
 )
 from .const import EQ_PROFILE_V1
+from .ha import platform_snapshot, snapshot_platform
 
 if TYPE_CHECKING:
     from unittest.mock import MagicMock
 
     from homeassistant.core import HomeAssistant
     from homeassistant.helpers import entity_registry as er
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
     from syrupy.assertion import SnapshotAssertion
 
     from .common import WatchController
+    from .ha import MockConfigEntry
 
 LS50WII_SELECTS = {
     # key: (enabled by default, entity category)
@@ -120,6 +120,7 @@ def _options(hass: HomeAssistant, key: str) -> list[str]:
 
 
 @pytest.mark.usefixtures("entity_registry_enabled_by_default")
+@platform_snapshot
 async def test_entities(
     hass: HomeAssistant,
     init_settings: MockConfigEntry,

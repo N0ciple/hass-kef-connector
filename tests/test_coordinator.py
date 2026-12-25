@@ -44,7 +44,8 @@ if TYPE_CHECKING:
 
     from homeassistant.core import HomeAssistant
     from homeassistant.helpers import device_registry as dr
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+
+    from .ha import MockConfigEntry
 
 STARTUP_TONE = Settings.STARTUP_TONE
 MAXIMUM_VOLUME = Settings.MAXIMUM_VOLUME
@@ -215,7 +216,9 @@ async def test_entity(hass: HomeAssistant, init_integration: MockConfigEntry) ->
     entity = _Entity(init_integration.runtime_data, TONE)
     assert entity.unique_id == f"{UNIQUE_ID}_startup_tone"
     assert entity.entity_description is TONE
-    assert entity.device_info["identifiers"] == {(DOMAIN, UNIQUE_ID)}
+    info = entity.device_info  # a TypedDict before Home Assistant 2026.11
+    identifiers = info["identifiers"] if isinstance(info, dict) else info.identifiers
+    assert identifiers == {(DOMAIN, UNIQUE_ID)}
     with pytest.raises(HomeAssistantError) as err:
         await entity.async_fail(KefApiError(400, "Bad request"))
     assert err.value.translation_key == "command_failed"

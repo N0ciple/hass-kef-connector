@@ -55,7 +55,8 @@ if TYPE_CHECKING:
     from collections.abc import AsyncIterator, Iterable, Mapping
 
     from homeassistant.core import HomeAssistant
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+
+    from .ha import MockConfigEntry
 
 EQ_PATH = "kef:eqProfile/v2"
 

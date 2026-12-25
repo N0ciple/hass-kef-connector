@@ -5,20 +5,18 @@ from __future__ import annotations
 import json
 from typing import TYPE_CHECKING
 
-from pytest_homeassistant_custom_component.components.diagnostics import (
+from .common import BLUETOOTH_STATE_PATH, speaker_state
+from .const import BLUETOOTH_ADDRESS, HOST, MAC, SERIAL, SYSTEM_MEMBER_ID, UNIQUE_ID
+from .ha import (
     get_diagnostics_for_config_entry,
 )
 
-from .common import BLUETOOTH_STATE_PATH, speaker_state
-from .const import BLUETOOTH_ADDRESS, HOST, MAC, SERIAL, SYSTEM_MEMBER_ID, UNIQUE_ID
-
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
-    from pytest_homeassistant_custom_component.typing import ClientSessionGenerator
     from syrupy.assertion import SnapshotAssertion
 
     from .common import WatchController
+    from .ha import ClientSessionGenerator, MockConfigEntry
 
 
 async def test_diagnostics(

@@ -135,6 +135,7 @@ config/*
 
 # Test / lint environment and artefacts
 .venv-test/
+.venv-test-min/
 .coverage
 htmlcov/
 .mypy_cache/

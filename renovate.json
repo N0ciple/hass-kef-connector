@@ -7,10 +7,16 @@
   "prConcurrentLimit": 5,
   "packageRules": [
     {
-      "description": "pytest-homeassistant-custom-component pins homeassistant and its test deps: update them as one",
+      "description": "pytest-homeassistant pins homeassistant and its test deps: update them as one",
       "matchManagers": ["pep621"],
-      "matchDepNames": ["pytest-homeassistant-custom-component", "homeassistant"],
+      "matchDepNames": ["pytest-homeassistant", "homeassistant"],
       "groupName": "Home Assistant test stack"
+    },
+    {
+      "description": "Frozen on the minimum supported Home Assistant (test-min group)",
+      "matchManagers": ["pep621"],
+      "matchDepNames": ["pytest-homeassistant-custom-component"],
+      "enabled": false
     },
     {
       "description": "Dev tooling in one PR",

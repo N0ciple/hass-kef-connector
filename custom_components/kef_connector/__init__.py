@@ -138,7 +138,8 @@ def _async_migrate_registry(
     info = device_info(coordinator)
     device = dev_reg.async_get_or_create(
         config_entry_id=entry.entry_id,
-        **(info if isinstance(info, dict) else info.as_dict()),
+        # A TypedDict before Home Assistant 2026.11, a dataclass since.
+        **(info.as_dict() if hasattr(info, "as_dict") else info),
     )
     unique_id = f"{MEDIA_PLAYER_UNIQUE_ID_PREFIX}_{mac}"
     entity_id = ent_reg.async_get_entity_id(MEDIA_PLAYER_DOMAIN, DOMAIN, unique_id)

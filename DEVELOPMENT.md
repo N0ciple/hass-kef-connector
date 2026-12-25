@@ -17,11 +17,19 @@ scripts/lint            # ruff check, ruff format --check, mypy --strict
 scripts/lint --fix      # apply ruff fixes and formatting
 ```
 
-`.venv-test` is separate from `.venv` because `pytest-homeassistant-custom-component` pins its own Home Assistant version (currently 2026.10.4). It is built from `uv.lock` (`uv sync --locked --group test`, as in CI), so `pykefcontrol` comes from PyPI at the version pinned in `pyproject.toml`. After changing a pin in `pyproject.toml`, run `uv lock` and commit `uv.lock` with it.
+`.venv-test` is separate from `.venv` because `pytest-homeassistant` pins its own Home Assistant version (the same version number). It is built from `uv.lock` (`uv sync --locked --group test`, as in CI), so `pykefcontrol` comes from PyPI at the version pinned in `pyproject.toml`. After changing a pin in `pyproject.toml`, run `uv lock` and commit `uv.lock` with it.
 
 To test unreleased library changes, run with `KEF_PYKEFCONTROL_LOCAL=1` (e.g. `KEF_PYKEFCONTROL_LOCAL=1 scripts/test`): the sibling checkout `../pykefcontrol` is then installed editable over the PyPI release. The next run without the variable puts the locked release back.
 
-CI also runs the suite against the newest Home Assistant release (latest `pytest-homeassistant-custom-component`, weekly and on every push). That job is informative: it warns early about upcoming breaking changes without blocking merges.
+The suite also runs against the minimum supported Home Assistant (2026.10.4, group `test-min`), in CI and locally with:
+
+```shell
+UV_PROJECT_ENVIRONMENT=.venv-test-min uv run --locked --group test-min pytest
+```
+
+`pytest-homeassistant` starts at 2026.11, so this group uses the last release of `pytest-homeassistant-custom-component`, which is no longer maintained. Tests import their helpers from `tests/ha.py`, which picks the installed package. Entity snapshots are only compared with the current version. When the minimum version is raised to 2026.11 or newer, remove `test-min` and that fallback.
+
+CI also runs the suite against the newest Home Assistant release (latest `pytest-homeassistant`, weekly and on every push). That job warns early about upcoming breaking changes: it does not block pushes and pull requests, but it fails the weekly run.
 
 Git hooks (ruff, ruff format, JSON/YAML checks) are configured in `.pre-commit-config.yaml` for [prek](https://github.com/j178/prek), the runner Home Assistant core uses (pre-commit works too): `uvx prek install` once, or `uvx prek run --all-files`.
 
